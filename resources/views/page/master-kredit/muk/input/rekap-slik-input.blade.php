@@ -311,6 +311,7 @@
     </div>
 
     <input type="hidden" name="total_bd_modal_kerja" id="total_bd_modal_kerja">
+    <input type="hidden" name="kategori_spk" id="kategori_spk" value="{{ $kredit->kategori_spk }}">
     <input type="hidden" name="kredit_tujuan_pengajuan" id="kredit_tujuan_pengajuan"
         value="{{ $kredit->tujuan_pengajuan }}">
 </div>

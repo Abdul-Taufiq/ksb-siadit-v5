@@ -47,11 +47,13 @@ function updateKmk() {
     const peringatan = document.getElementById("peringatan");
     const jumlah_disetujui = document.getElementById("jumlah_disetujui");
     const jns_bjk = document.getElementById("jns_bjk");
+    const kategori_spk = document.getElementById("kategori_spk");
 
     if (
         kreditTujuan.value == "Modal Kerja" &&
         toNumber(jumlah_disetujui.value) > totalWI &&
-        jns_bjk.value == "Non-Pertanian"
+        jns_bjk.value == "Non-Pertanian" &&
+        kategori_spk.value != "Restruck"
     ) {
         buttonSave.setAttribute("disabled", "true");
         peringatan.classList.remove("d-none");
