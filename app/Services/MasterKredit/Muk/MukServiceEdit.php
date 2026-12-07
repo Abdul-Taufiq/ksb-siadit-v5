@@ -76,7 +76,7 @@ class MukServiceEdit
         // $nilai = "49.000,89";
         // $jumlah_pengajuan = $this->normalizeNumber($data['rate_1']);
 
-        if ($data['jns_kredit'] == 'Angsuran') {
+        if ($data['jns_kredit'] == 'Angsuran' || $data['jns_kredit'] == 'Rekening Koran') {
             $angsuran = MukKeuangan::where('id_muk', $id_muk)->first();
             // jika tak kosong
             if ($angsuran) {
