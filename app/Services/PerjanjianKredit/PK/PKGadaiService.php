@@ -11,6 +11,7 @@ use App\Models\Output\LogActivity;
 use Illuminate\Support\Facades\Crypt;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class PKGadaiService
 {
@@ -114,7 +115,9 @@ class PKGadaiService
         $debitur = $kredit->debitur;
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print PK Gadai | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print PK Gadai | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.gadai.print-gadai',
@@ -170,7 +173,9 @@ class PKGadaiService
         $debitur = $kredit->debitur;
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print PK Gadai Blokir | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print PK Gadai Blokir | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.gadai.print-blokir',
@@ -226,7 +231,9 @@ class PKGadaiService
         $debitur = $kredit->debitur;
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print PK Gadai Buka Blokir | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print PK Gadai Buka Blokir | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.gadai.print-buka-blokir',
@@ -282,7 +289,9 @@ class PKGadaiService
         $debitur = $kredit->debitur;
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print PK Gadai Kuasa Pencairan | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print PK Gadai Kuasa Pencairan | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.gadai.print-kuasa',

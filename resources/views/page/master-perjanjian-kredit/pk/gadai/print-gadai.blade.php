@@ -516,18 +516,18 @@
                     </tr>
                     <tr>
                         <td colspan="4">
-                            @if ($depo->first()->jns_jaminan == 'Tabungan')
+                            @if ($data->jns_jaminan == 'Tabungan')
                                 dengan nilai nominal sebesar
-                                {{ 'Rp' . number_format($depo->first()->nominal, 0, ',', '.') }}
-                                ({{ terbilang_id($depo->first()->nominal) }})
+                                {{ 'Rp' . number_format($data->nominal, 0, ',', '.') }}
+                                ({{ terbilang_id($data->nominal) }})
                                 .
                             @endif
-                            @if ($depo->first()->jns_jaminan == 'Deposito')
+                            @if ($data->jns_jaminan == 'Deposito')
                                 yang dikeluarkan oleh BPR KUSUMA SUMBING tanggal
-                                {{ $depo->first()->tgl_deposito?->translatedFormat('d F Y') }}
+                                {{ $data->tgl_deposito?->translatedFormat('d F Y') }}
                                 dengan nilai nominal
-                                sebesar {{ 'Rp' . number_format($depo->first()->nominal, 0, ',', '.') }}
-                                ({{ terbilang_id($depo->first()->nominal) }}). untuk jangka waktu yang disebutkan
+                                sebesar {{ 'Rp' . number_format($data->nominal, 0, ',', '.') }}
+                                ({{ terbilang_id($data->nominal) }}). untuk jangka waktu yang disebutkan
                                 dalam bilyet Simpanan Berjangka tersebut.
                             @endif
                         </td>
@@ -536,9 +536,9 @@
             </table>
 
             {{-- {{ $depo->pluck('no_rek')->join(', ', ' dan ') }} --}}
-            {{-- atas nama {{ strtoupper($depo->first()->atas_nama) }} --}}
+            {{-- atas nama {{ strtoupper($data->atas_nama) }} --}}
 
-            Selanjutnya disebut <b>{{ strtoupper($depo->first()->jns_jaminan) }}</b>.
+            Selanjutnya disebut <b>{{ strtoupper($data->jns_jaminan) }}</b>.
         </div>
     </div>
     {{-- end pasal 1 --}}

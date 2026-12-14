@@ -76,6 +76,11 @@
                                                     class="btn btn-warning btn-sm btn-aksi edit_data" title="Edit">
                                                     <i class="fa fa-edit"></i>
                                                 </a>
+                                            @elseif (Auth()::user()->jabatan == 'TSI')
+                                                <a href="{{ route('pkpmk.edit', base64_encode($item->id_kredit)) }}"
+                                                    class="btn btn-warning btn-sm btn-aksi edit_data" title="Edit">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
                                             @else
                                                 <a href="#"
                                                     class="btn btn-outline-warning btn-sm btn-aksi edit_data disabled"

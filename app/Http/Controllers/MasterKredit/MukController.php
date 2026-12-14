@@ -308,7 +308,9 @@ class MukController extends Controller
         // Log Aktivitas
         $muk = Muk::find(base64_decode($request->id_muk));
 
-        LogActivity::AddLog("{$log} Data MUK | No MUK: {$muk->no_muk} | No SPK: {$muk->kredit->no_spk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("{$log} Data MUK | No MUK: {$muk->no_muk} | No SPK: {$muk->kredit->no_spk}");
+        }
 
         return redirect()->route('muk.index')->with([
             'AlertSuccess' => 'Data MUK Part Empat berhasil disimpan. MUK Selesai'

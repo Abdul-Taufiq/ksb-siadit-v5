@@ -207,6 +207,11 @@
                                                         {{-- @endif --}}
                                                     @endif
                                                 @endif
+                                            @elseif (Auth::user()->sub_jabatan == 'TSI')
+                                                <a href="{{ route('muk.edit', base64_encode($item->id_muk)) }}"
+                                                    class="btn btn-warning btn-sm btn-aksi edit_data" title="Edit">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
                                             @else
                                                 <a href="#"
                                                     class="btn btn-outline-warning btn-sm btn-aksi edit_data disabled"

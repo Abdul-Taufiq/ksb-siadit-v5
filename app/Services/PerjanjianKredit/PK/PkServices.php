@@ -281,7 +281,9 @@ class PkServices
 
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print SPPK | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} <br> Perubahan Status SPK: Printed SPPK");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print SPPK | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} <br> Perubahan Status SPK: Printed SPPK");
+        }
 
         return $pkpmk;
     }
@@ -414,7 +416,9 @@ class PkServices
         }
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print PK/PMK | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} <br> Perubahan Status SPK: Printed PK");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print PK/PMK | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} <br> Perubahan Status SPK: Printed PK");
+        }
 
         return $pkpmk;
     }
@@ -447,7 +451,9 @@ class PkServices
         }
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print SPA | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print SPA | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.print-spa',
@@ -497,7 +503,9 @@ class PkServices
         $penjamin = Penjamin::where('id_kredit', $pkpmk->id_kredit)->get();
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print SPPJF | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print SPPJF | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.print-sppjf',
@@ -550,7 +558,9 @@ class PkServices
 
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print TPBJ | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print TPBJ | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.print-tpbj',
@@ -600,7 +610,9 @@ class PkServices
         }
 
         // Log Activity $debitur, $kredit, $status_aksi
-        LogActivity::AddLog("(p) Print SPTMA | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(p) Print SPTMA | No SPK: {$kredit->no_spk} | Nama: {$kredit->debitur->nama_debitur} | No PK/Addendum: {$no_pk}");
+        }
 
         $pdf = Pdf::loadView(
             'page.master-perjanjian-kredit.pk.print-sptma',

@@ -69,6 +69,13 @@
         @endif
     @break
 
+    @case('TSI')
+        <a href="{{ route('debitur.edit', ['id' => encrypt($kredit->debitur->id_debitur), 'metode' => 'edit']) }}"
+            class="btn btn-warning btn-sm btn-aksi edit_data" title="Edit">
+            <i class="fa fa-edit"></i>
+        </a>
+    @break
+
     @default
         <a href="#" class="btn btn-outline-warning btn-sm btn-aksi edit_data disabled" title="Edit">
             <i class="fa fa-edit"></i>

@@ -224,18 +224,36 @@ class MukServiceEdit
             }
         }
 
-        // update kmk
-        $kmk = MukWorking::where('id_muk', $id_muk)->first()->update([
-            'id_muk' => $id_muk,
-            'inventory' => $this->normalizeNumber($data['inventory']),
-            'piutang_usaha' => $this->normalizeNumber($data['piutang_usaha']),
-            'utang_usaha' => $this->normalizeNumber($data['utang_usaha']),
-            'utang_kmk' => $this->normalizeNumber($data['total_bd_modal_kerja_view']),
-            'kmk' => $this->normalizeNumber($data['kmk']),
-            'doh_1' => $data['doh_1'] == '∞' ? '0' : $this->normalizeNumber($data['doh_1']),
-            'doh_2' => $data['doh_2'] == '∞' ? '0' : $this->normalizeNumber($data['doh_2']),
-            'doh_3' => $data['doh_3'] == '∞' ? '0' : $this->normalizeNumber($data['doh_3']),
-        ]);
+        // update or create kmk
+        $kmk = MukWorking::where('id_muk', $id_muk)->first();
+
+        if ($kmk != null) {
+            $kmk->update([
+                'id_muk' => $id_muk,
+                'inventory' => $this->normalizeNumber($data['inventory']),
+                'piutang_usaha' => $this->normalizeNumber($data['piutang_usaha']),
+                'utang_usaha' => $this->normalizeNumber($data['utang_usaha']),
+                'utang_kmk' => $this->normalizeNumber($data['total_bd_modal_kerja_view']),
+                'kmk' => $this->normalizeNumber($data['kmk']),
+                'doh_1' => $data['doh_1'] == '∞' ? '0' : $this->normalizeNumber($data['doh_1']),
+                'doh_2' => $data['doh_2'] == '∞' ? '0' : $this->normalizeNumber($data['doh_2']),
+                'doh_3' => $data['doh_3'] == '∞' ? '0' : $this->normalizeNumber($data['doh_3']),
+            ]);
+        } else {
+            $kmks = new MukWorking();
+            $kmks->create([
+                'id_muk' => $id_muk,
+                'inventory' => $this->normalizeNumber($data['inventory']),
+                'piutang_usaha' => $this->normalizeNumber($data['piutang_usaha']),
+                'utang_usaha' => $this->normalizeNumber($data['utang_usaha']),
+                'utang_kmk' => $this->normalizeNumber($data['total_bd_modal_kerja_view']),
+                'kmk' => $this->normalizeNumber($data['kmk']),
+                'doh_1' => $data['doh_1'] == '∞' ? '0' : $this->normalizeNumber($data['doh_1']),
+                'doh_2' => $data['doh_2'] == '∞' ? '0' : $this->normalizeNumber($data['doh_2']),
+                'doh_3' => $data['doh_3'] == '∞' ? '0' : $this->normalizeNumber($data['doh_3']),
+            ]);
+        }
+
 
         // update Persetujuan
         $persetujuan = Persetujuan::where('id_kredit', $kredit->id_kredit)->first()->update([

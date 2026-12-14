@@ -59,7 +59,9 @@ class DebiturController extends Controller
         }
 
         // Log Aktivitas
-        LogActivity::AddLog("(+) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(+) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+        }
 
         if ($debitur) {
             return redirect('debitur/spk/create/' . base64_encode($debitur->id_debitur))->with('AlertSuccess', 'Data Debitur Berhasil Ditambahkan');
@@ -134,7 +136,10 @@ class DebiturController extends Controller
             }
 
             // Log Aktivitas
-            LogActivity::AddLog("(+) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+            if (Auth::user()->jabatan != 'TSI') {
+                LogActivity::AddLog("(+) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+            }
+
             return redirect('/debitur/spk/edit/' . base64_encode($debiturEdit->id_debitur) . '/create')
                 ->with('AlertSuccess', 'Data Debitur Berhasil Di tambahkan');
         }
@@ -143,7 +148,10 @@ class DebiturController extends Controller
             $debitur = $this->debiturService->updateDebitur($request->all(), $debiturEdit);
 
             // Log Aktivitas
-            LogActivity::AddLog("(u) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+            if (Auth::user()->jabatan != 'TSI') {
+                LogActivity::AddLog("(u) Data Debitur | NIK: {$debitur->nik} | Nama: {$debitur->nama_debitur}");
+            }
+
             return redirect('/debitur/spk/edit/' . base64_encode($debitur->id_debitur) . '/edit')
                 ->with('AlertSuccess', 'Data Debitur Berhasil DiUbah');
         }
@@ -258,7 +266,9 @@ class DebiturController extends Controller
         ]);
 
         // tracking & log
-        LogActivity::AddLog("(*) S.O.S Update PAS | SPK : {$kredit->no_spk} | Debitur: {$kredit->debitur->nama_debitur}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(*) S.O.S Update PAS | SPK : {$kredit->no_spk} | Debitur: {$kredit->debitur->nama_debitur}");
+        }
 
         // update tracking legal
         $tracking = TrackingSPK::where('id_kredit', $kredit->id_kredit)

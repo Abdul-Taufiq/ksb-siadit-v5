@@ -198,7 +198,9 @@ class DebiturService
 
 
         // Log Aktivitas
-        LogActivity::AddLog("(switch) Data Debitur | No SPK: {$debitur->kredit->no_spk} | Nama: {$debitur->nama_debitur}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(switch) Data Debitur | No SPK: {$debitur->kredit->no_spk} | Nama: {$debitur->nama_debitur}");
+        }
 
         return $debitur;
     }

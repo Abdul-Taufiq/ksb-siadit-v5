@@ -117,7 +117,9 @@ class PkPmkController extends Controller
         }
 
         // Log Aktivitas
-        LogActivity::AddLog("{$tanda} Data Addendum | SPK: {$pkpmk->kredit->no_spk} | NIK: {$pkpmk->debitur->nik} | Nama: {$pkpmk->debitur->nama_debitur}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("{$tanda} Data Addendum | SPK: {$pkpmk->kredit->no_spk} | NIK: {$pkpmk->debitur->nik} | Nama: {$pkpmk->debitur->nama_debitur}");
+        }
 
         return redirect('pkpmk')->with('AlertSuccess', 'Data Perjanjian Kredit Berhasil ' . $notif);
     }

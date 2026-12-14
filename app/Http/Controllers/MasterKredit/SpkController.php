@@ -45,7 +45,9 @@ class SpkController extends Controller
         $spk = $this->SpkService->createSPK($request->all());
 
         // Log Aktivitas
-        LogActivity::AddLog("(+) Data SPK | No SPK: {$spk->no_spk} | Nama: {$spk->debitur->nama_debitur}");
+        if (Auth::user()->jabatan != 'TSI') {
+            LogActivity::AddLog("(+) Data SPK | No SPK: {$spk->no_spk} | Nama: {$spk->debitur->nama_debitur}");
+        }
 
         // tracking SPK
         TrackingSPK::AddTrackingSPK($spk, [
@@ -109,7 +111,9 @@ class SpkController extends Controller
             $spk = $this->SpkService->createSPK($request->all());
 
             // Log Aktivitas
-            LogActivity::AddLog("(+) Data SPK | No SPK: {$spk->no_spk} | Nama: {$spk->debitur->nama_debitur}");
+            if (Auth::user()->jabatan != 'TSI') {
+                LogActivity::AddLog("(+) Data SPK | No SPK: {$spk->no_spk} | Nama: {$spk->debitur->nama_debitur}");
+            }
 
             // tracking SPK
             TrackingSPK::AddTrackingSPK($spk, [
@@ -135,7 +139,9 @@ class SpkController extends Controller
             $spk = $this->SpkService->updateSPK($request->all(), $kredit);
 
             // Log Aktivitas
-            LogActivity::AddLog("(u) Data SPK | No SPK: {$spk->nik} | Nama: {$spk->debitur->nama_debitur}");
+            if (Auth::user()->jabatan != 'TSI') {
+                LogActivity::AddLog("(u) Data SPK | No SPK: {$spk->nik} | Nama: {$spk->debitur->nama_debitur}");
+            }
 
             return redirect('debitur/spk/jaminan/edit/idold/' . base64_encode($spk->id_kredit) . '/edit')
                 ->with('AlertSuccess', 'Data SPK Berhasil Diupdate');
