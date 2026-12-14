@@ -400,8 +400,8 @@
                                 Perjanjian Bawah Tangan tanggal
                                 {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
                             @else
-                                {{-- Nomor {{ $kenda->no_akta_fidusia }}, tanggal
-                            {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }}, --}}
+                                Nomor {{ $kenda->no_akta_fidusia }}, tanggal
+                                {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
                             @endif
                         @else
                             Yang akan dibebani dengan Akta Jaminan Fidusia.
