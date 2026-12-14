@@ -20,6 +20,7 @@ use App\Services\PerjanjianKredit\PK\PkServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Auth;
 
 class PkPmkController extends Controller
 {
