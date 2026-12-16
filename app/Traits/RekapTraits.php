@@ -6,6 +6,7 @@ use App\Models\Cabang;
 use App\Models\MasterKredit\Debitur;
 use App\Models\MasterKredit\Kredit;
 use App\Models\Output\LogActivity;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +18,8 @@ trait RekapTraits
         $id_cabang = Auth::user()->id_cabang;
         $jabatan = Auth::user()->jabatan;
         $nama = Auth::user()->nama;
+        $userModels = User::where('jabatan', 'AO')->where('status', 'Aktif')->get();
+
         $kredit = Kredit::with(['debitur', 'cabang'])
             ->where(function ($query) {
                 $query->search($this->search) // Memanggil scopeSearch
@@ -71,6 +74,11 @@ trait RekapTraits
         } else {
             $kredit;
         }
+
+        $kredit->whereIn(
+            'petugas_penerima',
+            $userModels->pluck('nama')->toArray()
+        );
 
         // order by
         if ($this->sortBy === 'nama_debitur') {

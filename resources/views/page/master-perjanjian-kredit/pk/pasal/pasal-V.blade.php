@@ -393,34 +393,14 @@
                     </ul>
 
                     <div class="premis-jaminan">
-                        @if ($kenda->kategori_pengikatan != null)
-                            @if ($kenda->kategori_pengikatan == 'Sudah SJF (Sertifikat Jaminan Fidusia)')
-                                Yang telah dibebani dengan Sertifikat Jaminan Fidusia Nomor
-                                {{ $kenda->no_akta_perikatan }}
-                                @if ($kenda->jns_fidusia == 'Bawah Tangan')
-                                    Perjanjian Bawah Tangan tanggal
-                                    {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
-                                @else
-                                    Nomor {{ $kenda->no_akta_fidusia }}, tanggal
-                                    {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
-                                @endif
-                            @else
-                                Yang akan dibebani dengan Akta Jaminan Fidusia.
-                            @endif
+                        Yang akan dibebani dengan
+                        @if ($kenda->jns_fidusia == 'Bawah Tangan')
+                            Perjanjian Bawah Tangan tanggal
+                            {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
                         @else
-                            Yang akan dibebani dengan
-                            @if ($kenda->jns_fidusia == 'Bawah Tangan')
-                                Perjanjian Bawah Tangan tanggal
-                                {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
-                            @else
-                                @if ($kenda->tgl_akta_fidusia != null)
-                                    Akta Jaminan Fidusia,
-                                    Nomor {{ $kenda->no_akta_fidusia }}, tanggal
-                                    {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }},
-                                @else
-                                    Akta Jaminan Fidusia,
-                                @endif
-                            @endif
+                            Akta Jaminan Fidusia,
+                            {{-- Nomor {{ $kenda->no_akta_fidusia }}, tanggal
+                                {{ $kenda->tgl_akta_fidusia->translatedFormat('d F Y') }}, --}}
                         @endif
 
                         Kendaraan tersebut adalah benar-benar milik <b>DEBITUR</b>. Tanpa persetujuan

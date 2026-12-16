@@ -284,7 +284,7 @@
         @case('Perubahan Fasilitas Kredit')
             {{-- @include('page.master-perjanjian-kredit.addendum.pasal.header-&-premis') --}}
             @include('page.master-perjanjian-kredit.pk.pasal.pasal-I-sd-pasal-IV')
-            @include('page.master-perjanjian-kredit.pk.pasal.pasal-V')
+            @include('page.master-perjanjian-kredit.pk.pasal.pasal-V-add')
             @include('page.master-perjanjian-kredit.pk.pasal.pasal-VI-sd-pasal-X')
             {{-- pasal 11 --}}
             <div class="mb-1">
@@ -407,7 +407,7 @@
 
         @case('Menambah Fasilitas')
             @include('page.master-perjanjian-kredit.pk.pasal.pasal-I-sd-pasal-IV')
-            @include('page.master-perjanjian-kredit.pk.pasal.pasal-V')
+            @include('page.master-perjanjian-kredit.pk.pasal.pasal-V-add')
             @include('page.master-perjanjian-kredit.addendum.pasal.menambah-fasilitas')
         @break
     @endswitch
