@@ -281,9 +281,14 @@
                     </div>
                 </div>
                 <br>
-                Apabila dalam pemberian keterangan tersebut tidak benar adanya atau tidak sesuai dengan fakta yang ada,
+                {{-- ganti di tanggal 17122026 --}}
+                {{-- Apabila dalam pemberian keterangan tersebut tidak benar adanya atau tidak sesuai dengan fakta yang ada,
                 maka SAYA siap untuk dituntut dengan ancaman Pidana sesuai Pasal 372 KUHP jo 378 KUHP tentang Pengelapan
-                dan Penipuan. <br>
+                dan Penipuan. --}}
+
+                Apabila dalam pemberian keterangan tersebut tidak benar adanya atau tidak sesuai dengan fakta yang ada,
+                maka SAYA siap untuk dituntut dengan ancaman Pidana sesuai Pasal 486 KUH Pidana
+                (UU Nomor 1 Tahun 2023) tentang Pengelapan. <br>
                 Demikian surat pernyataan ini saya buat dengan sebenar-benarnya tanpa paksaan.
             </div>
 
