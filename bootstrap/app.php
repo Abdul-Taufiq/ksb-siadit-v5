@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CekMainActive;
 use App\Http\Middleware\CheckMaintenanceMode;
 use App\Http\Middleware\CheckPermission;
 use App\Http\Middleware\SendEmailKreditLengkap;
@@ -18,12 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'cekMaintenanceMode' => CheckMaintenanceMode::class
+            'cekMaintenanceMode' => CheckMaintenanceMode::class,
+            'cekMainActive' => CekMainActive::class
         ]);
 
         $middleware->web(append: [
             CheckMaintenanceMode::class,
             CheckPermission::class,
+            CekMainActive::class
             // SendEmailTAPHT::class,
             // SendEmailKreditLengkap::class,
         ]);

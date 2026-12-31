@@ -108,7 +108,7 @@ class AddendumLivewire extends Component
     {
         $this->reset('spk'); // Reset untuk mencegah cache data lama
         if ($metode == 'Add') {
-            $this->modal_title = 'Add Data MUK';
+            $this->modal_title = 'Add Data Addendum';
         } else {
             $pkpmk = PkPmkAddendum::find(base64_decode($id));
             $this->modal_title = 'Approve Data Perjanjian Kredit SPK: ' . $pkpmk->kredit->no_spk;
